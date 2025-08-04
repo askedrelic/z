@@ -1,141 +1,183 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🏞️ Park Tracker - Inventory & Visit Management System
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A modern, responsive web application for tracking parks you want to visit and managing your outdoor adventures. Built with Next.js 15, TypeScript, and modern web technologies.
 
-## ✨ Technology Stack
+## ✨ Features
 
-This scaffold provides a robust foundation built with:
+### 🏞️ Park Management
+- **Create Parks**: Add new parks with name, description, and images
+- **Image Support**: Upload images directly or provide image URLs
+- **Edit/Delete**: Full CRUD operations for managing your park inventory
+- **Unique Names**: Prevents duplicate park entries
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 📊 Visit Tracking
+- **Visit Status**: Toggle between "visited" and "to visit" states
+- **Visual Indicators**: Color-coded badges and icons for quick status recognition
+- **Statistics Dashboard**: Real-time stats showing total, visited, and to-visit counts
+- **Multiple Controls**: Switch, button, and icon-based status toggles
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 🎨 User Interface
+- **Modern Design**: Clean, responsive layout using shadcn/ui components
+- **Mobile-Friendly**: Fully responsive design that works on all devices
+- **Image Display**: Park cards with images, fallback icons, and error handling
+- **Loading States**: Proper loading indicators during operations
+- **Toast Notifications**: User-friendly feedback for all actions
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
+## 🛠️ Technology Stack
+
+### Core Framework
+- **⚡ Next.js 15** - React framework with App Router
+- **📘 TypeScript 5** - Type-safe JavaScript
+- **🎨 Tailwind CSS 4** - Utility-first CSS framework
+
+### UI Components
+- **🧩 shadcn/ui** - High-quality, accessible components
+- **🎯 Lucide React** - Beautiful icon library
+- **🌈 Framer Motion** - Smooth animations
+
+### Database & Backend
+- **🗄️ Prisma** - Next-generation ORM with SQLite
+- **🔄 TanStack Query** - Powerful data synchronization
+- **🌐 Axios** - HTTP client for API requests
+
+### Forms & Validation
+- **🎣 React Hook Form** - Performant forms
 - **✅ Zod** - TypeScript-first schema validation
-
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
-
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+git clone <repository-url>
+cd park-tracker
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+2. **Install dependencies**
+```bash
+npm install
+```
 
-## 🤖 Powered by Z.ai
+3. **Set up the database**
+```bash
+# Push the Prisma schema to the database
+npm run db:push
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+# Generate Prisma client
+npm run db:generate
+```
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+4. **Start the development server**
+```bash
+npm run dev
+```
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
+5. **Open your browser**
+Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
 
 ## 📁 Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+├── app/                    # Next.js App Router
+│   ├── api/               # API routes
+│   │   ├── parks/         # Park-related endpoints
+│   │   │   ├── route.ts   # GET/POST parks
+│   │   │   └── [id]/      # Individual park operations
+│   │   └── upload/        # Image upload endpoint
+│   ├── page.tsx           # Main application page
+│   ├── layout.tsx         # Root layout
+│   └── globals.css        # Global styles
+├── components/            # React components
+│   └── ui/               # shadcn/ui components
+├── hooks/                # Custom React hooks
+└── lib/                  # Utilities and configurations
+    ├── db.ts             # Database client
+    └── utils.ts          # Utility functions
 ```
 
-## 🎨 Available Features & Components
+## 🗄️ Database Schema
 
-This scaffold includes a comprehensive set of modern web development tools:
+The application uses Prisma with SQLite and includes the following model:
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+```prisma
+model Park {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  imageUrl    String?
+  visited     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+```
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+## 📸 Image Upload
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+The application supports two ways to add images to parks:
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+1. **File Upload**: Direct image upload with validation
+   - Supported formats: JPEG, PNG, GIF, WebP
+   - Maximum file size: 5MB
+   - Automatic filename generation
+   - Stored in `public/uploads/` directory
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+2. **URL Input**: Provide image URLs from external sources
 
-## 🤝 Get Started with Z.ai
+## 🎯 API Endpoints
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+### Parks
+- `GET /api/parks` - Fetch all parks
+- `POST /api/parks` - Create a new park
+- `PATCH /api/parks/[id]` - Update park (including visit status)
+- `DELETE /api/parks/[id]` - Delete a park
+
+### Upload
+- `POST /api/upload` - Upload park images
+
+## 🚀 Deployment
+
+### Build for Production
+```bash
+npm run build
+```
+
+### Start Production Server
+```bash
+npm start
+```
+
+### Environment Variables
+Create a `.env` file in the root directory:
+```env
+DATABASE_URL="file:./db/custom.db"
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Styled with [Tailwind CSS](https://tailwindcss.com/)
+- Components from [shadcn/ui](https://ui.shadcn.com/)
+- Icons from [Lucide React](https://lucide.dev/)
+- Database powered by [Prisma](https://prisma.io/)
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+Built with ❤️ for outdoor enthusiasts and park lovers! 🏞️
